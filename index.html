@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>痛风嘌呤智能分析助手</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>痛风嘌呤分析助手</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-item active" data-page="home">
+                        <i class="fas fa-home"></i> 首页
+                    </a>
+                    <a href="#analyze" class="nav-item" data-page="analyze">
+                        <i class="fas fa-camera"></i> 分析
+                    </a>
+                    <a href="#history" class="nav-item" data-page="history">
+                        <i class="fas fa-history"></i> 历史
+                    </a>
+                    <a href="#knowledge" class="nav-item" data-page="knowledge">
+                        <i class="fas fa-book"></i> 科普
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <div id="home-page" class="page active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h1>痛风嘌呤智能分析助手</h1>
+                        <p>上传食物图片，AI智能识别嘌呤含量，科学管理您的饮食健康</p>
+                        <button class="cta-button" onclick="showPage('analyze')">
+                            <i class="fas fa-camera"></i>
+                            开始分析
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                </div>
+
+                <div class="features-section">
+                    <h2>功能特色</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon red">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3>高嘌呤食物</h3>
+                            <p>识别高风险食物，建议避免食用</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon yellow">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <h3>中嘌呤食物</h3>
+                            <p>适量食用，注意控制频次</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3>低嘌呤食物</h3>
+                            <p>安全食用，可以正常摄入</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分析页面 -->
+            <div id="analyze-page" class="page">
+                <div class="analyze-container">
+                    <h2>食物嘌呤分析</h2>
+                    
+                    <!-- 上传区域 -->
+                    <div class="upload-section">
+                        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h3>上传食物图片</h3>
+                                <p>支持 JPG、PNG、WEBP 格式，最大 10MB</p>
+                                <button class="upload-button" type="button" onclick="event.stopPropagation(); document.getElementById('fileInput').click();">选择图片</button>
+                                <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleFileUpload(this)">
+                            </div>
+                        </div>
+                        
+                        <!-- 图片预览 -->
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImage" src="" alt="预览图片">
+                            <div class="preview-actions">
+                                <button class="btn-secondary" onclick="clearImage()">重新选择</button>
+                                <button class="btn-primary" onclick="analyzeImage()">开始分析</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 加载状态 -->
+                    <div class="loading-section" id="loadingSection" style="display: none;">
+                        <div class="loading-spinner"></div>
+                        <p>AI正在分析中，请稍候...</p>
+                    </div>
+
+                    <!-- 分析结果 -->
+                    <div class="results-section" id="resultsSection" style="display: none;">
+                        <h3>分析结果</h3>
+                        <div class="results-grid" id="resultsGrid">
+                            <!-- 结果将通过JavaScript动态生成 -->
+                        </div>
+                        <div class="suggestions" id="suggestions">
+                            <!-- 建议将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 历史记录页面 -->
+            <div id="history-page" class="page">
+                <div class="history-container">
+                    <h2>分析历史</h2>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state">
+                            <i class="fas fa-history"></i>
+                            <p>暂无分析记录</p>
+                            <button class="btn-primary" onclick="showPage('analyze')">开始分析</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 科普知识页面 -->
+            <div id="knowledge-page" class="page">
+                <div class="knowledge-container">
+                    <h2>痛风科普知识</h2>
+                    
+                    <div class="knowledge-section">
+                        <h3>什么是痛风？</h3>
+                        <p>痛风是一种由于嘌呤代谢紊乱导致血尿酸增高的代谢性疾病。当血液中尿酸浓度过高时，尿酸会以钠盐的形式沉积在关节、软组织、软骨和肾脏中，引起组织的异物炎性反应。</p>
+                    </div>
+
+                    <div class="knowledge-section">
+                        <h3>嘌呤与尿酸的关系</h3>
+                        <p>嘌呤是人体内的一种化合物，主要来源于食物和人体自身代谢。嘌呤在体内经过一系列代谢过程后，最终产物是尿酸。因此，控制嘌呤的摄入是管理痛风的重要手段。</p>
+                    </div>
+
+                    <div class="knowledge-section">
+                        <h3>嘌呤含量分级标准</h3>
+                        <div class="purine-levels">
+                            <div class="level-item red">
+                                <div class="level-header">
+                                    <span class="level-color"></span>
+                                    <h4>高嘌呤食物 (>150mg/100g)</h4>
+                                </div>
+                                <p>动物内脏、沙丁鱼、凤尾鱼、浓肉汤、啤酒等</p>
+                                <p><strong>建议：</strong>痛风患者应严格避免</p>
+                            </div>
+                            <div class="level-item yellow">
+                                <div class="level-header">
+                                    <span class="level-color"></span>
+                                    <h4>中嘌呤食物 (50-150mg/100g)</h4>
+                                </div>
+                                <p>一般肉类、鱼类、豆类、菠菜等</p>
+                                <p><strong>建议：</strong>适量食用，控制频次和分量</p>
+                            </div>
+                            <div class="level-item green">
+                                <div class="level-header">
+                                    <span class="level-color"></span>
+                                    <h4>低嘌呤食物 (<50mg/100g)</h4>
+                                </div>
+                                <p>大部分蔬菜、水果、奶制品、蛋类等</p>
+                                <p><strong>建议：</strong>可以正常食用</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="knowledge-section">
+                        <h3>饮食注意事项</h3>
+                        <ul>
+                            <li>多饮水，每日饮水量应达到2000ml以上</li>
+                            <li>限制酒精摄入，特别是啤酒</li>
+                            <li>减少果糖摄入，避免含糖饮料</li>
+                            <li>保持健康体重，避免肥胖</li>
+                            <li>规律作息，避免过度疲劳</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
